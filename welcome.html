@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before using CalmWeb</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main class="notice" aria-labelledby="notice-title">
+    <img src="icons/icon128.png" width="72" height="72" alt="">
+    <span class="notice-label">Important safety notice</span>
+    <h1 id="notice-title">Before using CalmWeb</h1>
+    <p>CalmWeb can help reduce flashing, motion, harsh brightness, autoplay and loud audio, but it is not perfect and must not be relied on as your only protection.</p>
+    <p>In rare cases, part or all of the extension may respond late or stop working because of a browser limitation, a website change, an extension error, heavy system load or another unexpected failure.</p>
+    <p>Continue using the safety measures you normally rely on. Leave or close any content that feels unsafe, even when CalmWeb appears to be active.</p>
+    <div class="summary">CalmWeb may help reduce exposure. It cannot guarantee that unsafe content will always be detected, changed or blocked.</div>
+    <button id="acknowledge" type="button" disabled aria-describedby="wait-note">I understand (10)</button>
+    <p id="wait-note" class="wait-note" aria-live="polite">The button will unlock after 10 seconds.</p>
+    <p id="saved-message" class="saved-message" hidden aria-live="polite">Acknowledged. You can close this tab and use CalmWeb.</p>
+  </main>
+  <script src="welcome.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalmWeb</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-ready="false">
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="icons/icon128.png" width="32" height="32" alt="">
+      <div><h1>CalmWeb</h1><p>Quieter pages, fewer distractions.</p></div>
+    </div>
+    <a class="donate" href="https://paypal.me/toshamara" target="_blank" rel="noopener noreferrer">Donate</a>
+  </header>
+  <section class="panel status-panel">
+    <div class="status-item"><div><span class="label-title">Everywhere</span><span class="subtext">Temporarily pause all changes.</span></div><button id="global-switch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Use CalmWeb everywhere"><span></span></button></div>
+    <div class="status-divider"></div>
+    <div class="status-item"><div><span class="label-title">This site</span><span id="hostname" class="subtext hostname">Current website</span></div><button id="site-switch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Use CalmWeb on this site"><span></span></button></div>
+  </section>
+  <main id="controls" class="settings-grid">
+    <section class="panel settings-panel">
+      <div class="panel-heading"><div><h2>Essentials</h2><p>Everyday page controls.</p></div></div>
+      <div class="control-group appearance-group">
+        <div class="control-label">Appearance</div>
+        <div id="theme-modes" class="segmented" role="group" aria-label="Appearance. System follows the browser theme in CalmWeb and leaves websites unchanged">
+          <button type="button" data-theme-mode="light">Light</button><button type="button" data-theme-mode="dark">Dark</button><button type="button" data-theme-mode="system" title="Follow the browser theme in CalmWeb without changing websites">System</button>
+        </div>
+      </div>
+      <div class="toggle-list">
+        <div class="row"><label for="stop-animations">Reduce animations</label><button id="stop-animations" class="switch small" type="button" role="switch" aria-checked="true" aria-label="Reduce animations"><span></span></button></div>
+        <div class="row"><label for="pause-autoplay">Pause autoplay media</label><button id="pause-autoplay" class="switch small" type="button" role="switch" aria-checked="true" aria-label="Pause autoplay media"><span></span></button></div>
+        <div class="row"><label for="freeze-gifs">Freeze visible GIFs</label><button id="freeze-gifs" class="switch small" type="button" role="switch" aria-checked="true" aria-label="Freeze visible GIFs"><span></span></button></div>
+      </div>
+      <div class="slider-block"><div class="slider-label"><label for="desaturate">Tone down colours</label><output id="desaturate-value" for="desaturate">0%</output></div><input id="desaturate" type="range" min="0" max="100" step="5" value="0"></div>
+    </section>
+    <section class="panel settings-panel advanced-panel">
+      <div class="panel-heading"><div><h2>Advanced</h2><p>Extra comfort and safety controls.</p></div></div>
+      <div class="feature-group audio-group">
+        <div class="row feature-row"><div><label class="label-title" for="audio-limiter">Audio limiter</label><span class="subtext">Caps media and softens Web Audio peaks.</span></div><button id="audio-limiter" class="switch small" type="button" role="switch" aria-checked="false" aria-label="Limit audio volume"><span></span></button></div>
+        <div id="audio-slider-block" class="slider-block compact"><div class="slider-label"><label for="max-volume">Maximum volume</label><output id="max-volume-value" for="max-volume">70%</output></div><input id="max-volume" type="range" min="5" max="100" step="5" value="70"></div>
+      </div>
+      <div class="feature-group flash-group">
+        <div class="row feature-row"><div><label class="label-title" for="flash-dimming">Flash dimming</label><span class="subtext">Dims rapid brightness changes.</span></div><button id="flash-dimming" class="switch small" type="button" role="switch" aria-checked="false" aria-label="Dim flashing content"><span></span></button></div>
+        <div id="flash-slider-block" class="feature-controls">
+          <div class="slider-block compact"><div class="slider-label"><label for="flash-rate-limit">Sensitivity</label><output id="flash-rate-limit-value" for="flash-rate-limit">3 flashes/s</output></div><input id="flash-rate-limit" type="range" min="1" max="5" step="1" value="3" aria-describedby="flash-rate-help"><span id="flash-rate-help" class="range-hint"><span>More sensitive</span><span>Less sensitive</span></span></div>
+          <div class="slider-block compact flash-brightness-row"><div class="slider-label"><label for="flash-brightness">Dimmed brightness</label><output id="flash-brightness-value" for="flash-brightness">45%</output></div><input id="flash-brightness" type="range" min="0" max="100" step="1" value="45"></div>
+          <button id="open-dimming-checker" class="secondary-button checker-button" type="button">Run safety setup</button>
+        </div>
+      </div>
+      <div class="feature-group last-group page-group">
+        <div class="row feature-row"><div><label class="label-title" for="page-dimming">Page brightness</label><span class="subtext">Keeps every page below full brightness.</span></div><button id="page-dimming" class="switch small" type="button" role="switch" aria-checked="false" aria-label="Lower page brightness"><span></span></button></div>
+        <div id="page-slider-block" class="slider-block compact"><div class="slider-label"><label for="page-brightness">Brightness</label><output id="page-brightness-value" for="page-brightness">80%</output></div><input id="page-brightness" type="range" min="10" max="100" step="5" value="80"></div>
+      </div>
+    </section>
+  </main>
+  <p id="status-text" class="status-text" aria-live="polite"></p>
+  <section id="dimming-checker" class="checker" hidden aria-labelledby="checker-title" aria-modal="true" role="dialog">
+    <div class="checker-card">
+      <div id="checker-warning-view">
+        <span class="warning-label">Safety notice</span><h2 id="checker-title">Flash-dimming setup</h2>
+        <p>CalmWeb will not generate a flashing-light test. Deliberately increasing flashes can trigger a seizure before someone has time to press Stop.</p>
+        <p>This setup lets you choose the detection threshold, then checks a steady brightness level without flashing.</p>
+        <p class="medical-note">This is a comfort setup, not a medical test. It cannot measure seizure sensitivity or guarantee protection.</p>
+        <label class="acknowledge-row" for="checker-acknowledge"><input id="checker-acknowledge" type="checkbox"><span>I understand what this setup will do.</span></label>
+        <div class="checker-actions"><button id="cancel-dimming-checker" class="secondary-button" type="button">Cancel</button><button id="start-dimming-checker" class="primary-button" type="button" disabled>Continue</button></div>
+      </div>
+      <div id="checker-sensitivity-view" hidden>
+        <span class="warning-label">Step 1 of 2</span><h2>Detection sensitivity</h2>
+        <p>Lower values dim sooner. The recommended default is 3 flashes per second.</p>
+        <div class="setup-slider"><div class="slider-label"><label for="checker-sensitivity">Threshold</label><output id="checker-sensitivity-value" for="checker-sensitivity">3 flashes/s</output></div><input id="checker-sensitivity" type="range" min="1" max="5" step="1" value="3"><span class="range-hint"><span>More protective</span><span>Less sensitive</span></span></div>
+        <p class="medical-note">Choosing a higher threshold can allow more flashing before CalmWeb dims the page.</p>
+        <div class="checker-actions"><button id="checker-back" class="secondary-button" type="button">Back</button><button id="start-brightness-checker" class="primary-button" type="button">Check brightness</button></div>
+      </div>
+      <div id="checker-running-view" hidden>
+        <span class="warning-label">Step 2 of 2</span><h2>Stop when it becomes too bright</h2>
+        <p>The current website starts at 0% brightness and increases steadily. No flashing content is generated.</p>
+        <div class="checker-meter" aria-hidden="true"><span id="checker-meter-fill"></span></div>
+        <div class="checker-reading"><span>Current brightness</span><output id="checker-percent">0%</output></div>
+        <p class="checker-result">CalmWeb will save: <strong id="checker-brightness-result">0%</strong></p>
+        <p class="safety-margin">The saved level is 5 percentage points below where you stop.</p>
+        <button id="stop-dimming-checker" class="stop-button" type="button">Stop and save</button>
+      </div>
+    </div>
+  </section>
+  <section id="safety-notice" class="safety-notice" hidden aria-labelledby="safety-notice-title" aria-modal="true" role="dialog">
+    <div class="safety-notice-card">
+      <img src="icons/icon128.png" width="48" height="48" alt="">
+      <span class="warning-label">Important safety notice</span>
+      <h2 id="safety-notice-title">CalmWeb can help, but it cannot guarantee protection</h2>
+      <p>CalmWeb is an additional comfort tool. Do not rely on it as your only protection from flashing, motion, harsh brightness or loud audio.</p>
+      <p>In rare cases, a feature may respond late or stop working because of a browser limitation, website change, extension error, heavy system load or another unexpected failure.</p>
+      <p class="medical-note">Continue using your usual safety measures and leave content that feels unsafe, even when CalmWeb appears active.</p>
+      <button id="safety-acknowledge" class="primary-button safety-acknowledge" type="button" disabled>I understand (10)</button>
+      <p id="safety-countdown-note" class="safety-countdown-note" aria-live="polite">The button will unlock after 10 seconds.</p>
+    </div>
+  </section>
+  <script src="rules.js"></script><script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+:root {
+  color-scheme: light;
+  --bg: #edf2ed;
+  --panel: #ffffff;
+  --border: #d5dfd7;
+  --text: #243029;
+  --muted: #68756d;
+  --accent: #4f8a68;
+  --accent-soft: #dcebe1;
+  --warning: #8a5a28;
+  --warning-bg: #f4e8d7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #18211c;
+    --panel: #222e27;
+    --border: #35473c;
+    --text: #e7efe9;
+    --muted: #a6b5aa;
+    --accent: #72b58d;
+    --accent-soft: #304d3b;
+    --warning: #e0b27d;
+    --warning-bg: #493722;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 28px 18px;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.notice {
+  width: min(620px, 100%);
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.notice img {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.notice-label {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 12px 0 18px;
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.15;
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+.summary {
+  margin: 22px 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--warning);
+  background: var(--warning-bg);
+  font-weight: 650;
+}
+
+button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wait-note,
+.saved-message {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.saved-message {
+  color: var(--text);
+  font-weight: 650;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 14px;
+  }
+
+  .notice {
+    padding: 24px 20px;
+    border-radius: 14px;
+  }
+}

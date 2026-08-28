@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "CalmWeb",
+  "version": "1.5.0",
+  "description": "Reduces motion, autoplay, harsh colour, flashing brightness, and loud media with adjustable safety controls.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "calmweb@toshamara.invalid",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "page-audio.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "rules.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CalmWeb"
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  }
+}
